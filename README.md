@@ -2,6 +2,8 @@
 
 Une plateforme qui transforme chaque échéance qualité d'un laboratoire d'essais en tâche attribuée, suivie, puis archivée.
 
+Retrouver le projet sur mon portfolio : **[QMS Platform](https://sebastienoger.ca/projets/quality-management-system)**
+
 > **Statut : non retenue.** J'ai présenté la plateforme à la direction, puis aux équipes. Elle n'a pas été retenue pour déploiement, pour des raisons budgétaires. Ce dépôt en documente la conception et en publie les automatisations.
 
 ![Vue des tâches récurrentes : type, responsable, fréquence, équipe et priorité](screenshots/master-taches_automatisation-de-taches.png)
@@ -84,6 +86,8 @@ Les exports s'importent dans n8n, mais ne fonctionnent pas seuls : il faut recr�
 
 ---
 
-Contact : [WealthFinPilot sur GitHub](https://github.com/WealthFinPilot)
+## Contact
+
+[Sébastien Oger sur LinkedIn](https://www.linkedin.com/in/s%C3%A9bastien-oger-49009382)
 
 *Notion et n8n sont des marques de leurs détenteurs respectifs. Ce projet est indépendant de ces sociétés.*
