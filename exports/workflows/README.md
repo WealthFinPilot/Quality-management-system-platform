@@ -8,14 +8,14 @@ ont été remplacés par des placeholders documentés.
 
 | Fichier | Description |
 |---|---|
-| wf-01-scan-equipement.json | Scan QR équipement → création tâche |
-| wf-02-scan-certificat.json | Scan QR certificat → création tâche vérification |
-| wf-03-scan-tache-recurrente.json | Scan QR → déclenchement tâche récurrente |
-| wf-04-scan-evenement-qualite.json | Scan QR → création tâche qualité |
+| wf-01-scan-equipement.json | Lecture planifiée (mensuelle, 04 h 00) de *Master Équipements* → tâches d'étalonnage, de maintenance ou de déviation |
+| wf-02-scan-certificat.json | Lecture planifiée (mensuelle, 04 h 00) des certificats fournisseurs → tâches de vérification |
+| wf-03-scan-tache-recurrente.json | Lecture planifiée (mensuelle, 04 h 00) des tâches récurrentes → création des tâches dues |
+| wf-04-scan-evenement-qualite.json | Lecture planifiée (mensuelle, 04 h 00) du calendrier qualité → tâches liées aux événements |
 | wf-05-archive-taches.json | Archivage des tâches complétées |
 | wf-06-remise-a-jour-plannings.json | Mise à jour automatique des plannings |
 | wf-07-regroupement-achat-po-sur-demande.json | Regroupement achats en PO (sur demande) |
-| wf-08-regroupement-achat-po-planifie.json | Regroupement achats en PO (planifié mensuel) |
+| wf-08-regroupement-achat-po-planifie.json | Regroupement achats en PO (planifié, intervalle non précisé dans l'export) |
 | wf-09-suivi-des-po.json | Suivi des purchase orders |
 | wf-10-update-magasin.json | Mise à jour du magasin industriel |
 | wf-11-mise-a-jour-documentation.json | Synchronisation documentation |
