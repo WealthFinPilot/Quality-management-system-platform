@@ -88,7 +88,7 @@ Industrialiser la montée en compétences par *Type de poste* :
 Sélection par processus (voir [screenshots/MANIFEST.md](../screenshots/MANIFEST.md)) :
 
 - **P1 / tâches :** `master-taches_gestion-des-taches.png`, `master-taches_automatisation-de-taches.png`, `master-taches_formulaire-de-creation-de-tache.png`.
-- **P2 / achats :** `achats_magasin-industriel.png`, `achats_gestion-des-demandes-d-achats.png`, `achats_gestion-des-purschase-order.png` *(à anonymiser)*.
+- **P2 / achats :** `achats_magasin-industriel.png`, `achats_gestion-des-demandes-d-achats.png`, `achats_gestion-des-purschase-order.png`.
 - **P3 / documentation :** `documentation_bibliotheque-de-la-compagnie.png`.
 - **P5 / équipements :** `equipements_controle-equipements-laboratoire.png`, `equipements_liste-des-equipements-laboratoire.png`, `equipements_zoom-sur-plan-de-controle.png`.
 - **P6 / formation :** voir [docs/05](05-formation-rh.md).

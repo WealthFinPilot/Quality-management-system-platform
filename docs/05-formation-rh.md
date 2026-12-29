@@ -96,7 +96,7 @@ Posture : contribution à la traçabilité des compétences, sans garantie de co
 
 ## Captures
 
-Catégorie `rh-formation` du [MANIFEST](../screenshots/MANIFEST.md) — **toutes marquées `[ANONYMIZE]`** (noms d'employés, suivis individuels) :
+Catégorie `rh-formation` du [MANIFEST](../screenshots/MANIFEST.md) :
 
 - `rh-formation_rh.png` — page d'accueil du hub RH.
 - `rh-formation_exemple-d-espace-de-formation.png` — espace de formation personnel (vidéo + bouton de validation).

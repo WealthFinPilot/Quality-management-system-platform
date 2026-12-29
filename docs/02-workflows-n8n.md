@@ -96,7 +96,7 @@ Trois observations factuelles tirées de l'export :
 ## Webhooks événementiels (WF 06 à 11)
 
 ### WF 06 — Mise à jour des échéanciers
-- **Déclencheur :** webhook POST, chemin nommé `wf06/validate` (anonymisé `{{WEBHOOK_PATH_WF06_NAMED}}`), déclenché à la clôture d'une tâche dans *Master Tâches*.
+- **Déclencheur :** webhook POST, chemin nommé `wf06/validate` (repère `{{WEBHOOK_PATH_WF06_NAMED}}` dans l'export), déclenché à la clôture d'une tâche dans *Master Tâches*.
 - **Objectif :** recalculer la prochaine échéance sur l'objet source (équipement, certificat, jalon qualité) une fois la tâche close, pour relancer le cycle de planification.
 - **Flux :** `Webhook` → lecture et tri des données de *Master Tâches* → `Switch` par catégorie de tâche (`nom_tache` : Qualité, Maintenance, Déviation, Calibration, Certificat) → recalcul et mise à jour de l'échéance sur la page de l'objet source via les nœuds Notion → mise à jour du statut de la tâche → *Logger*.
 - **Bases impliquées :** Master Tâches (source, lue puis mise à jour) ; objets sources par catégorie — Master Equipements (étalonnage / maintenance / déviation), Certificats Fournisseurs, Calendrier Qualité ; Archives - n8n Logs.
@@ -175,5 +175,3 @@ Ces cinq workflows pilotent le sous-système Formation du hub RH (détaillé dan
 ## Captures
 
 Captures de workflows n8n disponibles (catégorie `workflow-n8n` du [MANIFEST](../screenshots/MANIFEST.md)) : une par workflow et par sous-workflow, par exemple `workflow-n8n_wf01-scan-equipement.png`, `workflow-n8n_wf05-archive-taches.png`, `workflow-n8n_wf07-regroupement-achat-en-po-sur.png`, `workflow-n8n_wf12-inscriptions-des-employes-automatiques-par.png`, plus `workflow-n8n_logger-create-debugging-report.png` pour le sous-workflow de journalisation.
-
-> Avant publication : les captures de canvas n8n peuvent exposer des identifiants de base de données ou des chemins de webhook. Voir `ANONYMIZE-TODO.md`.

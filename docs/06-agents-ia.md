@@ -6,7 +6,7 @@ La plateforme QMS intègre des **agents Notion AI** configurés sur des pages ex
 
 Deux agents sont documentés dans les sources (`Source/Notion synthèse/Prompt des agents IA/`). Ils partagent un même contexte métier — PME métallurgique d'environ 20 personnes, laboratoire d'essais destructifs accrédité ISO 17025, documentation interne en français et externe en anglais — et une même posture : suivre les instructions de l'utilisateur, rester structuré, confirmer avant toute action sensible.
 
-> **Confidentialité.** Les prompts ne sont pas reproduits ici : seule la logique fonctionnelle est décrite. Les prompts sources référencent des URLs internes Notion (identifiants de pages) — voir `ANONYMIZE-TODO.md`.
+> **Confidentialité.** Les prompts ne sont pas reproduits ici : seule la logique fonctionnelle est décrite.
 
 ## Diagramme
 
@@ -38,4 +38,4 @@ Les agents IA s'appuient sur des prompts documentés dans le dépôt source. Con
 
 ## Captures
 
-Aucune capture spécifique aux agents IA ne figure dans l'inventaire (catégorie `agents-ia` vide dans le [MANIFEST](../screenshots/MANIFEST.md)). Les agents apparaissent en contexte dans certaines captures Front End — par exemple l'assistant de suivi des tâches dans l'espace *Focus* (voir la vidéo 2 référencée dans le [README](../README.md)).
+Aucune capture spécifique aux agents IA ne figure dans l'inventaire (catégorie `agents-ia` vide dans le [MANIFEST](../screenshots/MANIFEST.md)). Les agents apparaissent en contexte dans certaines captures Front End — par exemple l'assistant de suivi des tâches dans l'espace *Focus* (voir la [vidéo sur les tâches](https://youtu.be/NJMF1m_C7qQ)).

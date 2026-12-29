@@ -1,6 +1,6 @@
 # Exports — Workflows n8n
 
-25 workflows exportés depuis n8n, anonymisés avant publication.
+25 workflows exportés depuis n8n. Les identifiants de bases et les adresses d'appel y sont remplacés par des repères.
 Les identifiants de bases de données Notion, les chemins de webhook et les données d'instance
 ont été remplacés par des placeholders documentés.
 
@@ -39,7 +39,6 @@ ont été remplacés par des placeholders documentés.
 | wf-05-03-archive-tache-equipement.json | Archivage tâche équipement |
 | wf-05-04-archive-tache-custom.json | Archivage tâche personnalisée |
 
-## Note sur l'anonymisation
+## Repères
 
-Les placeholders suivent la convention `{{TYPE_NOM_FONCTIONNEL}}`.
-Voir `ANONYMIZE-TODO.md` et `ANONYMIZE-ADDENDUM.md` pour le détail complet.
+Les repères suivent la convention `{{TYPE_NOM_FONCTIONNEL}}`.
