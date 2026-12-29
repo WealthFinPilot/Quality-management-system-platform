@@ -66,6 +66,8 @@ Hypothèses : forfait **Notion Business** (20 $ US / siège / mois, IA incluse, 
 
 ⁱ *Taux horaires illustratifs par rôle (Opérateur 25 $/h, Superviseur 35 $/h), sans donnée de paie réelle. Exemple : 25 $ × 1 h × 45 semaines = 1 125 $/an de productivité par siège. Coût d'un siège : ≈ 240 $/an. Le seuil de rentabilité est donc atteint pour quelques minutes de temps gagné par semaine et par siège.*
 
+> **Écart relevé au scénario 3.** Le périmètre annonce 6 personnes, mais le gain de 6 975 $ correspond à 5 sièges (2 à 25 $/h et 3 à 35 $/h). Les montants du dossier d'origine sont conservés tels quels.
+
 Lecture : même dans l'hypothèse prudente d'**une seule heure gagnée par semaine et par personne**, le retour projeté représente plusieurs fois le coût d'abonnement. Le scénario 2 (responsables d'abord) est recommandé au lancement car il maximise ce ratio tout en limitant l'engagement initial.
 
 ## Conditions de succès

@@ -12,7 +12,7 @@ Le processus pivot : il industrialise l'exécution RACI de toute action de l'ent
 2. **Création** — un scan n8n (WF 01-04) ou un formulaire crée une tâche dans *Master Tâches* avec son RACI complet. Le marqueur `Anti-Spam` empêche la double génération.
 3. **Exécution** — le Responsable et l'Équipe traitent la tâche ; statut piloté par la propriété `État`.
 4. **Approbation** — l'Approbateur valide (champ `Approbateur` + `Verification` native Notion).
-5. **MAJ de l'objet source** — à la clôture, WF 06 recalcule la prochaine échéance sur l'objet source.
+5. **MAJ de l'objet source** — à la clôture, WF 06 met à jour l'objet source : nouvelle échéance pour un équipement ou un jalon qualité, simple réouverture au contrôle pour un certificat.
 6. **Archivage** — WF 05 déplace la tâche close vers l'archive thématique et journalise le run (*Archives - n8n Logs*).
 
 **Valeur :** traçabilité de bout en bout — chaque action laisse une preuve datée, attribuée et archivée 5 ans.
@@ -40,7 +40,7 @@ Garantir une source unique contrôlée pour la documentation qualité :
 1. **Déclencheur** — veille normative ou action corrective imposant une mise à jour.
 2. **Nouvelle version** — bouton *Nouvelle Version* sur *Master Documentations Entreprise*.
 3. **Validation** — revue hiérarchique avant publication.
-4. **Archivage WF 11** — la version précédente est automatiquement déplacée vers *Archive Documentations Entreprise* ; la version courante devient unique.
+4. **Archivage WF 11** — la page de la version précédente est automatiquement archivée ; la version courante devient unique. La copie dans *Archive Documentations Entreprise*, prévue à la conception, n'est pas dans l'export.
 5. **Notification** — diffusion aux destinataires (mécanisme exact non détaillé dans les sources).
 
 **Workflow :** WF 11. **Valeur :** maîtrise documentaire ISO 17025 — une seule version courante, historique conservé, retrait tracé des versions obsolètes.
@@ -75,8 +75,8 @@ Diagramme : [diagrams/hr-onboarding-cycle.mmd](../diagrams/hr-onboarding-cycle.m
 Industrialiser la montée en compétences par *Type de poste* :
 
 1. **Trousse par type de poste** — *Modules-Formations* obligatoires, ordre de passage, échéance (`Jours après embauche`).
-2. **Déclenchement** — onboarding (WF 12, bouton *⚡ Inscription d'entrée*), programmation périodique (WF 14, planifié), ou demande individuelle (WF 15).
-3. **Instance → Inscriptions** — une session est programmée puis les inscriptions par personne sont générées ; WF 13 maintient leur cohérence.
+2. **Déclenchement** — onboarding (WF 15, bouton *⚡ Inscription d'entrée*), programmation périodique (WF 14, planifié), ou session à remplir (WF 12).
+3. **Instance → Inscriptions** — une session est programmée puis WF 12 génère les inscriptions par personne ; WF 13 maintient leur cohérence.
 4. **Tâche RACI** — WF 16 pousse l'inscription en tâche dans *Master Tâches* (bouton *⚡ Créer une tâche*).
 5. **Exécution → Approbation** — l'employé suit la formation, téléverse le certificat (*⚡ Terminer ma formation*), l'Approbateur RH valide.
 6. **Dashboard** — indicateurs *En cours / Progression / Objectif* mis à jour.

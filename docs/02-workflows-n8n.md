@@ -9,7 +9,7 @@ Le système combine deux régimes d'automatisation complémentaires :
 - **Scans planifiés (batch)** — un `Schedule Trigger` lit périodiquement une base source (équipements, certificats, tâches récurrentes, calendrier qualité), compare les échéances et **produit des tâches** dans *Master Tâches*. C'est le régime « pousse les échéances vers l'action ».
 - **Webhooks événementiels (temps réel)** — un bouton Notion ou un changement d'état appelle un webhook n8n qui **réagit** : génération de PO, mise à jour de statut, versionnage documentaire, inscription de formation. C'est le régime « réagit au clic utilisateur ».
 
-Ce choix *batch + temps réel* est ce qui permet au système de couvrir à la fois les obligations récurrentes (qu'on oublie) et les actions ponctuelles (qu'on déclenche). Tous les scans planifiés délèguent la création de tâche à un **sous-workflow** dédié (`WF 0x.0y`) et journalisent leur exécution via un sous-workflow commun *Logger - Send to Notion*, qui écrit dans la base *Archives - n8n Logs* (run ID, durée, actions OK/échec).
+Ce choix *batch + temps réel* est ce qui permet au système de couvrir à la fois les obligations récurrentes (qu'on oublie) et les actions ponctuelles (qu'on déclenche). Les scans WF 01 à 05 délèguent la création ou l'archivage des tâches à des **sous-workflows** dédiés (`WF 0x.0y`). Sept workflows (WF 01 à 06 et WF 08) journalisent leur exécution via un sous-workflow commun *Logger - Send to Notion*, qui écrit dans la base *Archives - n8n Logs* (run ID, durée, actions OK/échec).
 
 Trois observations factuelles tirées de l'export :
 
@@ -41,15 +41,23 @@ Trois observations factuelles tirées de l'export :
 | 09 | WorkFlow 09 — Suivi PO | Webhook événementiel | Webhook POST | Demandes d'achat, Magasin |
 | 10 | WorkFlow 10 — Update statut Magasin | Webhook événementiel | Webhook POST | Magasin |
 | 11 | WorkFlow 11 — MAJ documentation | Webhook événementiel | Webhook POST (bouton Nouvelle Version) | Master Documentations Entreprise |
-| 12 | WorkFlow 12 — Onboarding par type de poste | Formation / Onboarding | Webhook POST (2 webhooks) | Master Employés, Nos Formations, Modules-Formations, Instances, Inscriptions, Documentations |
+| 12 | WorkFlow 12 — Inscriptions d'une session par type de poste | Formation / Onboarding | Webhook POST (2 webhooks) | Master Employés, Nos Formations, Modules-Formations, Instances, Inscriptions, Documentations |
 | 13 | WorkFlow 13 — MAJ formations sur commande | Formation / Onboarding | Webhook POST | Instances, Inscriptions |
 | 14 | WorkFlow 14 — Programmation des modules | Formation / Onboarding | Planifié, quotidien 01h00 | Modules-Formations |
-| 15 | WorkFlow 15 — Inscription individuelle | Formation / Onboarding | Webhook POST | Nos Formations, Modules-Formations, Inscriptions, Type de poste, Documentations |
+| 15 | WorkFlow 15 — Inscription d'un employé (embauche) | Formation / Onboarding | Webhook POST | Nos Formations, Modules-Formations, Inscriptions, Type de poste, Documentations |
 | 16 | WorkFlow 16 — Tâche de formation (RACI) | Formation / Onboarding | Webhook POST | Master Tâches, Inscriptions, Master Employés, Départements |
 
 > **Divergences signalées.**
 > - La synthèse présente WF 01-05 comme un « batch nocturne ». La fréquence réellement configurée dans les JSON est **mensuelle à 04h00** (`field: months`). C'est la valeur du JSON qui est retenue ici.
 > - WF 08 et WF 14 portent un `Schedule Trigger` : ce sont des **workflows planifiés**, même s'ils servent respectivement le cycle achats (groupe événementiel) et le sous-système formation. Classés selon leur déclencheur réel.
+> - La synthèse attribue l'onboarding à WF 12. Dans les JSON, c'est **WF 15** qui part de la fiche d'un employé, lit les modules `Obligatoire` et calcule la date limite avec `Jours après embauche`. WF 12 inscrit les participants d'une session.
+> - La synthèse annonce que WF 11 crée une entrée dans *Archive Documentations Entreprise*. Aucun nœud du JSON ne le fait : WF 11 coche `Archiver ?`, puis archive la page de l'ancienne version.
+>
+> **Défauts probables, relevés à la lecture des JSON sans exécution, non corrigés.**
+> - WF 06, déviation : la clôture décoche `Maintenance Request` au lieu de `Déviation request`.
+> - WF 06, qualité : la clôture avance les dates, mais ne décoche pas `Request n8n`, que WF 04 exige décoché.
+> - WF 06, erreur : en cas d'échec, la tâche reçoit quand même la mention « Tâche réassignée ».
+> - WF 15 : le filtre par poste ne lit que le premier module, puis applique le résultat à tous les autres.
 
 ## Scans planifiés (WF 01 à 05)
 
@@ -97,11 +105,11 @@ Trois observations factuelles tirées de l'export :
 
 ### WF 06 — Mise à jour des échéanciers
 - **Déclencheur :** webhook POST, chemin nommé `wf06/validate` (repère `{{WEBHOOK_PATH_WF06_NAMED}}` dans l'export), déclenché à la clôture d'une tâche dans *Master Tâches*.
-- **Objectif :** recalculer la prochaine échéance sur l'objet source (équipement, certificat, jalon qualité) une fois la tâche close, pour relancer le cycle de planification.
-- **Flux :** `Webhook` → lecture et tri des données de *Master Tâches* → `Switch` par catégorie de tâche (`nom_tache` : Qualité, Maintenance, Déviation, Calibration, Certificat) → recalcul et mise à jour de l'échéance sur la page de l'objet source via les nœuds Notion → mise à jour du statut de la tâche → *Logger*.
+- **Objectif :** mettre à jour l'objet source une fois la tâche close, pour relancer le cycle de planification. La prochaine échéance est recalculée pour un équipement ou un jalon qualité ; pour un certificat, seul `Certificat Request` est décoché.
+- **Flux :** `Webhook` → lecture et tri des données de *Master Tâches* → `Switch` par catégorie de tâche (`nom_tache` : Qualité, Maintenance, Déviation, Calibration, Certificat) → mise à jour de la page de l'objet source via les nœuds Notion (nouvelle échéance, sauf pour un certificat) → mise à jour du statut de la tâche → *Logger*.
 - **Bases impliquées :** Master Tâches (source, lue puis mise à jour) ; objets sources par catégorie — Master Equipements (étalonnage / maintenance / déviation), Certificats Fournisseurs, Calendrier Qualité ; Archives - n8n Logs.
 - **Volumétrie :** 38 nœuds dont 12 nœuds Notion.
-- **Valeur opérationnelle :** ferme la boucle planification ↔ exécution sans intervention manuelle — l'objet qui a généré la tâche (via WF 01/02/04) voit son échéancier réarmé dès la clôture (cf. cycle de vie d'une tâche, [docs/03](03-processus-cles.md)).
+- **Valeur opérationnelle :** ferme la boucle planification ↔ exécution sans intervention manuelle — l'objet qui a généré la tâche (via WF 01/02/04) est mis à jour dès la clôture, aux défauts près signalés plus haut (cf. cycle de vie d'une tâche, [docs/03](03-processus-cles.md)).
 
 ### WF 07 — Génération PO sur demande
 - **Déclencheur :** webhook POST, déclenché par le bouton *Check out* depuis *Demandes d'achat* / *Mon Panier*.
@@ -134,19 +142,19 @@ Trois observations factuelles tirées de l'export :
 ### WF 11 — Mise à jour documentation
 - **Déclencheur :** webhook POST, déclenché par le bouton *Nouvelle Version* sur *Master Documentations Entreprise*.
 - **Objectif :** versionner un document qualité et archiver automatiquement la version précédente.
-- **Flux :** `Webhook` → lecture du document → création de l'entrée d'archive → archivage de la version précédente (opération `archive`) → mise à jour de la version courante.
-- **Bases impliquées :** Master Documentations Entreprise (et *Archive Documentations Entreprise* en cible d'archivage).
+- **Flux :** `Webhook` → recherche de l'ancienne version par son code → reprise de ses propriétés dans la nouvelle page → `Archiver ?` coché sur l'ancienne, puis archivage de sa page (opération `archive`).
+- **Bases impliquées :** Master Documentations Entreprise. *Archive Documentations Entreprise* n'est pas alimentée par ce JSON.
 - **Valeur opérationnelle :** conformité documentaire ISO 17025 (versionnage tracé).
 
 ## Formation et Onboarding (WF 12 à 16)
 
 Ces cinq workflows pilotent le sous-système Formation du hub RH (détaillé dans [docs/05-formation-rh.md](05-formation-rh.md) et illustré par [diagrams/hr-onboarding-cycle.mmd](../diagrams/hr-onboarding-cycle.mmd)). Ils s'articulent autour des quatre bases du sous-système — *Nos Formations*, *Modules-Formations*, *Instances de formations*, *Inscriptions aux formations* — et sont majoritairement déclenchés par des boutons Notion (`⚡`) câblés sur des webhooks. Exception notable : **WF 14 est planifié** (programmation périodique des modules), pas événementiel.
 
-### WF 12 — Onboarding par type de poste
+### WF 12 — Inscriptions d'une session par type de poste
 - **Déclencheur :** webhook POST (deux nœuds webhook : bouton + création d'instance).
-- **Objectif :** à l'embauche (bouton *⚡ Inscription d'entrée* sur *Master Employés*), générer les inscriptions aux modules obligatoires du *Type de poste*, avec calcul d'échéance via *Jours après embauche*.
+- **Objectif :** inscrire à une session (*Instances*) les employés actifs dont le *Type de poste* est visé par le module, en ignorant ceux qui sont déjà inscrits.
 - **Bases impliquées :** Master Employés, Nos Formations, Modules-Formations, Instances, Inscriptions, Master Documentations. C'est le workflow le plus connecté du groupe (35 nœuds, 11 opérations Notion).
-- **Valeur opérationnelle :** onboarding reproductible par type de poste.
+- **Valeur opérationnelle :** inscription en masse, avec compte des inscriptions créées et ignorées.
 
 ### WF 13 — MAJ des formations sur commande
 - **Déclencheur :** webhook POST.
@@ -160,11 +168,11 @@ Ces cinq workflows pilotent le sous-système Formation du hub RH (détaillé dan
 - **Bases impliquées :** Modules-Formations.
 - **Valeur opérationnelle :** automatise la récurrence des formations sans planification manuelle. **Équivalent fonctionnel d'un scan planifié appliqué à la formation continue.**
 
-### WF 15 — Inscription individuelle
-- **Déclencheur :** webhook POST.
-- **Objectif :** inscrire un individu à une formation hors session de masse (catalogue → inscription unique).
+### WF 15 — Inscription d'un employé (embauche)
+- **Déclencheur :** webhook POST, depuis la fiche d'un employé (bouton *⚡ Inscription d'entrée* sur *Master Employés*).
+- **Objectif :** inscrire un employé aux modules actifs et obligatoires de son *Type de poste*, avec calcul d'échéance via *Jours après embauche*.
 - **Bases impliquées :** Nos Formations, Modules-Formations, Inscriptions, Type de poste, Master Documentations.
-- **Valeur opérationnelle :** couvre les formations individuelles et hors catalogue.
+- **Valeur opérationnelle :** parcours d'intégration par type de poste, sous réserve du défaut de filtre signalé plus haut.
 
 ### WF 16 — Tâche de formation (RACI)
 - **Déclencheur :** webhook POST (bouton *⚡ Créer une tâche* sur *Inscriptions*).

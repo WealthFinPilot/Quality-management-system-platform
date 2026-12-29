@@ -18,18 +18,19 @@ flowchart TB
     APP["Approbation RH<br/>Verification"]:::step
     DASH["Dashboard RH<br/>En cours, Progression, Objectif"]:::dash
 
-    W12["WF 12 webhook<br/>onboarding par type de poste<br/>(bouton Inscription d entree)"]:::wf
+    W12["WF 12 webhook<br/>inscriptions d une session<br/>par type de poste"]:::wf
     W13["WF 13 webhook<br/>MAJ formations sur commande"]:::wf
     W14["WF 14 planifie quotidien<br/>programmation periodique<br/>des modules"]:::wf
-    W15["WF 15 webhook<br/>inscription individuelle"]:::wf
+    W15["WF 15 webhook<br/>onboarding d un employe<br/>(bouton Inscription d entree)"]:::wf
     W16["WF 16 webhook<br/>creer tache formation<br/>avec RACI"]:::wf
 
-    EMB --> W12 --> TR
+    EMB --> W15
+    TR -. modules obligatoires .-> W15
+    W15 --> INS
     TR --> INST
     PROG --> INST
     W14 -. programme les modules recurrents .-> INST
     INST --> W13 -. met a jour instances et inscriptions .-> INS
-    INST --> INS
-    W15 -. inscription individuelle hors session .-> INS
+    INST --> W12 --> INS
     INS --> W16 --> MT
     INS --> EX --> APP --> DASH

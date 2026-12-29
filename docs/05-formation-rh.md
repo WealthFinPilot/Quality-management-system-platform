@@ -27,14 +27,14 @@ La logique « trousse par type de poste » se lit ainsi : un *Module-Formation* 
 
 ## Flux d'onboarding automatisé
 
-Déclencheur : bouton **⚡ Inscription d'entrée** sur *Master Employés* (webhook WF 12).
+Déclencheur : bouton **⚡ Inscription d'entrée** sur *Master Employés* (webhook WF 15).
 
 1. Lecture du *Type de poste* du nouvel employé.
 2. Sélection des *Modules-Formations* marqués `Obligatoire` pour ce poste.
 3. Calcul des échéances via `Jours après embauche`.
 4. Création des *Inscriptions* correspondantes, par personne.
 
-Résultat : un parcours d'intégration identique d'un employé à l'autre pour un même poste, échéancé automatiquement.
+Résultat attendu : un parcours d'intégration identique d'un employé à l'autre pour un même poste, échéancé automatiquement. Dans l'export, le filtre par poste ne lit que le premier module : un défaut probable, non corrigé ([docs/02](02-workflows-n8n.md)).
 
 ## Flux formation continue
 
@@ -52,10 +52,10 @@ Les formations individuelles hors catalogue (certifications personnelles, cartes
 
 | WF | Rôle dans le cycle | Déclencheur (JSON) |
 |---|---|---|
-| WF 12 | Onboarding : génère les inscriptions obligatoires par type de poste | Webhook (bouton *Inscription d'entrée*) |
+| WF 12 | Inscrit à une session les employés des postes visés par le module | Webhook (bouton *Inscrire les participants* ou création d'instance) |
 | WF 13 | Maintient la cohérence instances ↔ inscriptions sur commande | Webhook |
 | WF 14 | Programme périodiquement les instances des modules récurrents | **Planifié, quotidien 01h00** |
-| WF 15 | Inscription individuelle hors session de masse | Webhook |
+| WF 15 | Onboarding : inscrit un employé aux modules obligatoires | Webhook (bouton *Inscription d'entrée*) |
 | WF 16 | Crée la tâche RACI de formation dans Master Tâches | Webhook (bouton *Créer une tâche*) |
 
 Détail technique et bases impactées : [docs/02-workflows-n8n.md](02-workflows-n8n.md). À noter : WF 14 est **planifié** et non événementiel — c'est l'équivalent d'un scan appliqué à la formation continue.
@@ -64,9 +64,9 @@ Détail technique et bases impactées : [docs/02-workflows-n8n.md](02-workflows-
 
 | Bouton | Base | WF associé | Action | Cible |
 |---|---|---|---|---|
-| ⚡ Inscription d'entrée | Master Employés | WF 12 | Onboarding par type de poste | Inscriptions |
+| ⚡ Inscription d'entrée | Master Employés | WF 15 | Onboarding par type de poste | Inscriptions |
 | ⚡+ Programmer | Modules-Formations | (création directe) / WF 14 | Crée une instance | Instances |
-| ⚡ Inscrire les participants | Instances | WF 12 / 13 | Génère les inscriptions en masse | Inscriptions |
+| ⚡ Inscrire les participants | Instances | WF 12 | Génère les inscriptions en masse | Inscriptions |
 | ⚡ Créer une tâche | Inscriptions | WF 16 | Pousse en tâche RACI | Master Tâches |
 | ⚡ Terminer ma formation | Inscriptions | — | Clôture, date complété, péremption | Inscriptions |
 | Approbation | Inscriptions | — | Validation finale RH | Inscriptions |

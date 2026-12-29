@@ -30,9 +30,9 @@ Prenons l'étalonnage :
 4. La clôture recalcule la prochaine échéance de l'appareil.
 5. La tâche terminée est archivée avec son contenu.
 
-Les certificats, le calendrier qualité et les tâches récurrentes suivent ce même parcours. Il n'y a donc qu'un cycle de vie à comprendre et à maintenir.
+Les certificats, le calendrier qualité et les tâches récurrentes passent par la même base, avec les mêmes statuts et le même archivage. Il n'y a donc qu'un cycle de vie à comprendre et à maintenir. Seule la clôture varie : pour un certificat, elle rouvre la fiche au prochain contrôle, sans calculer de date.
 
-![Workflow 06 : à la clôture d'une tâche, un aiguillage par catégorie recalcule l'échéance d'origine](screenshots/workflow-n8n_wf06-remise-a-jours-des-plannings.png)
+![Workflow 06 : à la clôture d'une tâche, un aiguillage par catégorie met à jour la fiche d'origine](screenshots/workflow-n8n_wf06-remise-a-jours-des-plannings.png)
 
 ## Mon rôle
 

@@ -13,16 +13,16 @@ ont été remplacés par des placeholders documentés.
 | wf-03-scan-tache-recurrente.json | Lecture planifiée (mensuelle, 04 h 00) des tâches récurrentes → création des tâches dues |
 | wf-04-scan-evenement-qualite.json | Lecture planifiée (mensuelle, 04 h 00) du calendrier qualité → tâches liées aux événements |
 | wf-05-archive-taches.json | Archivage des tâches complétées |
-| wf-06-remise-a-jour-plannings.json | Mise à jour automatique des plannings |
+| wf-06-remise-a-jour-plannings.json | Clôture d'une tâche → mise à jour de la fiche d'origine (nouvelle échéance, sauf pour un certificat) |
 | wf-07-regroupement-achat-po-sur-demande.json | Regroupement achats en PO (sur demande) |
 | wf-08-regroupement-achat-po-planifie.json | Regroupement achats en PO (planifié, intervalle non précisé dans l'export) |
 | wf-09-suivi-des-po.json | Suivi des purchase orders |
 | wf-10-update-magasin.json | Mise à jour du magasin industriel |
-| wf-11-mise-a-jour-documentation.json | Synchronisation documentation |
-| wf-12-inscriptions-employes-automatiques.json | Inscriptions aux formations par type de poste |
+| wf-11-mise-a-jour-documentation.json | Nouvelle version d'un document → reprise des propriétés et archivage de l'ancienne page |
+| wf-12-inscriptions-employes-automatiques.json | Inscriptions à une session de formation, par type de poste |
 | wf-13-mise-a-jour-formations-sur-commande.json | Mise à jour formations (sur commande) |
 | wf-14-planification-inscription-module-formation.json | Planification des inscriptions formation |
-| wf-15-inscription-individuelle-formations.json | Inscription individuelle aux formations |
+| wf-15-inscription-individuelle-formations.json | Inscription d'un employé aux modules obligatoires (embauche) |
 | wf-16-creer-tache-formation-individuelle-raci.json | Création tâche formation individuelle avec RACI |
 
 ## Sous-workflows (WF 01.01–05.04)
